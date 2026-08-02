@@ -1,0 +1,78 @@
+# ============================================================
+# PaddleOCR Project Configuration
+# ============================================================
+
+# OCR Engine Settings (PaddleOCR 3.x)
+ocr:
+  language: "en"                        # Language: en, ch, fr, de, es, ja, ko, ar, etc.
+  ocr_version: "PP-OCRv4"               # Model version: PP-OCRv4 (stable), PP-OCRv5, PP-OCRv6
+                                        # PP-OCRv4 is recommended for CPU — v5/v6 have oneDNN bugs
+  confidence_threshold: 0.5             # Minimum confidence to include text (0.0 - 1.0)
+  # --- PaddleOCR 3.x optional sub-models (set true only if needed) ---
+  use_doc_orientation_classify: false   # Detect & correct landscape/portrait rotation
+  use_doc_unwarping: false              # Correct curved/distorted document pages
+  use_textline_orientation: false       # Detect individual line orientation
+  # --- Custom model paths (null = auto-download to ~/.paddlex/official_models) ---
+  det_model_dir: null
+  rec_model_dir: null
+
+# PDF Processing Settings
+pdf:
+  dpi: 300                         # Render DPI: 150 (fast/low quality) - 600 (slow/high quality)
+  page_range: null                 # null = all pages, or [start, end] e.g. [0, 5]
+  image_format: "png"              # Temp image format: png, jpg
+
+# Image Preprocessing (improves OCR accuracy on noisy/poor images)
+preprocessing:
+  enabled: true
+  grayscale: true                  # Convert to grayscale
+  denoise: false                   # Apply denoising filter (slower, helps scanned docs)
+  deskew: false                    # Auto-correct skewed images (experimental)
+  contrast_enhance: false          # Enhance contrast (helps faded text)
+  resize_factor: 1.0               # Scale factor: 1.5 enlarges image for small text
+
+# Text Post-processing
+postprocessing:
+  enabled: true
+  remove_extra_whitespace: true    # Collapse multiple spaces/newlines
+  remove_empty_lines: true         # Remove blank lines
+  min_line_length: 2               # Discard lines shorter than this
+
+# Output Settings
+output:
+  formats:                         # Enabled output formats
+    - "txt"
+    - "json"
+    # - "csv"                      # Uncomment to also save CSV
+  include_confidence: true         # Include OCR confidence scores in JSON
+  include_bounding_boxes: false    # Include text position coordinates in JSON
+  encoding: "utf-8"
+  overwrite: true                  # Overwrite existing output files
+
+# Batch Processing
+batch:
+  max_workers: 4                   # Parallel workers (set 1 for single-threaded)
+  supported_extensions:            # File types to process
+    - ".pdf"
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".tiff"
+    - ".tif"
+    - ".bmp"
+    - ".webp"
+
+# Paths
+paths:
+  input_dir: "input"               # Default input directory
+  output_dir: "output"             # Default output directory
+  temp_dir: null                   # null = system temp dir
+
+# Logging
+logging:
+  level: "INFO"                    # DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/ocr-processor.log"
+  max_size_mb: 10
+  backup_count: 5
+  console_output: true
+

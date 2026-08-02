@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "paddleocr": {
+      "command": "C:\\Users\\Nagaraju M\\IdeaProjects\\test\\PaddleOCRProject\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\Nagaraju M\\IdeaProjects\\test\\PaddleOCRProject\\mcp_server.py"
+      ],
+      "description": "Local PaddleOCR server — extract text from PDFs and images locally"
+    }
+  }
+}
+

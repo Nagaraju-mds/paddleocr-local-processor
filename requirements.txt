@@ -1,0 +1,36 @@
+# ============================================================
+# PaddleOCR Project - Python Dependencies
+#
+# IMPORTANT: paddlepaddle is NOT on standard PyPI.
+# Install it FIRST using setup_env.ps1 (Windows) or:
+#
+#   pip install paddlepaddle==3.0.0 \
+#       -i https://www.paddlepaddle.org.cn/packages/stable/cpu/ \
+#       --trusted-host www.paddlepaddle.org.cn
+#
+# Requires Python 3.8 - 3.12 (NOT 3.13/3.14)
+# ============================================================
+
+# Core OCR Engine (installed separately — see note above)
+# paddlepaddle==3.0.0    ← install via setup_env.ps1 or the command above
+paddleocr>=3.0.0          # PaddleOCR pipeline wrapper
+
+# PDF Processing (PyMuPDF — much faster than pdfbox)
+pymupdf>=1.23.0           # import as 'fitz'
+
+# Image Processing
+Pillow>=10.0.0            # PIL image manipulation
+opencv-python>=4.8.0      # OpenCV preprocessing
+
+# Configuration & Utilities
+pyyaml>=6.0.1             # YAML config parsing
+click>=8.1.0              # CLI framework
+rich>=13.0.0              # Terminal output (progress bars, tables)
+
+# MCP Server (exposes OCR as AI-callable tools)
+mcp>=2.0.0                # Model Context Protocol server SDK
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+

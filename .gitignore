@@ -1,0 +1,58 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── PaddleOCR / PaddleX model cache ───────────────────────────────────────────
+# Models auto-download to ~/.paddlex — no need to commit (200MB+)
+~/.paddlex/
+
+# ── Generated OCR output (runtime artifacts — not source code) ────────────────
+output/txt/*.txt
+output/json/*.json
+output/csv/*.csv
+# Keep the .gitkeep placeholders
+!output/txt/.gitkeep
+!output/json/.gitkeep
+!output/csv/.gitkeep
+
+# ── Log files ─────────────────────────────────────────────────────────────────
+logs/*.log
+!logs/.gitkeep
+
+# ── Input sample files (keep .gitkeep, ignore large user documents) ───────────
+# Comment these out if you WANT to commit sample files
+# input/pdfs/*.pdf
+# input/images/*.png
+# input/images/*.jpg
+!input/pdfs/.gitkeep
+!input/images/.gitkeep
+
+# ── Testing / Coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# ── Temporary / OS ────────────────────────────────────────────────────────────
+*.tmp
+*.bak
+*.swp
+*~
